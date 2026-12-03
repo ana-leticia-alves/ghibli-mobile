@@ -17,11 +17,12 @@ export function useMarathonViewModel() {
   }
 
   function toggleWatched(id: string) {
-    setMarathon((items) =>
-      items.map((item) =>
+    const item = marathon.find((item) => item.movie.id === id);
+    if (item) {
+      setMarathon(previous => previous.map((item) =>
         item.movie.id === id ? { ...item, watched: !item.watched } : item
-      )
-    );
+      ));
+    }
   }
 
   return { marathon, isInMarathon, toggleMarathon, toggleWatched };
