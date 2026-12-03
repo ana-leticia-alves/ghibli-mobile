@@ -32,18 +32,20 @@ export type MarathonSummary = {
 };
 
 export function marathonSummary(items: MarathonItem[]): MarathonSummary {
-  const totalMinutes = items.reduce(
-    (sum, item) => sum + item.movie.runningTime,
-    0
-  );
-  const remainingMinutes = items.reduce(
-    (sum, item) => (item.watched ? sum : sum + item.movie.runningTime),
-    0
-  );
-  const percent =
-    totalMinutes === 0
-      ? 0
-      : Math.round(((totalMinutes - remainingMinutes) / totalMinutes) * 100);
+  let totalMinutes = 0;
+  let remainingMinutes = 0;
 
+  for (const item of items) {
+    totalMinutes += item.movie.runningTime;
+    if (!item.watched) {
+      remainingMinutes += item.movie.runningTime;
+    }
+  }
+
+  let percent = 0;
+  if (totalMinutes > 0) {
+    percent = Math.round(((totalMinutes - remainingMinutes) / totalMinutes) * 100);
+  }
+  
   return { totalMinutes, remainingMinutes, percent };
 }
