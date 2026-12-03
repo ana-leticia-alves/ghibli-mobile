@@ -17,7 +17,6 @@ export default function StarRating({ score }: Props) {
           key={star}
           style={[styles.star, star <= filled && styles.starFilled]}
         >
-          ★
         </Text>
       ))}
       <Text style={styles.score}>{score}%</Text>
