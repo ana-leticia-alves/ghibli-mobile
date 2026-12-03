@@ -10,8 +10,7 @@ type Props = {
 
 export default function DirectorMovies({ movies, current, onSelect }: Props) {
   const others = movies.filter(
-    (movie) =>
-      movie.director === current.director && movie.id !== current.id
+    (movie) => movie.director === current.director && movie.id !== current.id
   );
 
   if (others.length === 0) {
@@ -39,8 +38,7 @@ export default function DirectorMovies({ movies, current, onSelect }: Props) {
           <Text style={styles.year}>{movie.year}</Text>
         </Pressable>
       ))}
-    </ScrollView>
-  );
+    </ScrollView>);
 }
 
 const styles = StyleSheet.create({
