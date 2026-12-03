@@ -31,7 +31,19 @@ export type MarathonSummary = {
   percent: number; // watched minutes, from 0 to 100, without decimals
 };
 
-// TODO Questão 04
 export function marathonSummary(items: MarathonItem[]): MarathonSummary {
-  return { totalMinutes: 0, remainingMinutes: 0, percent: 0 };
+  const totalMinutes = items.reduce(
+    (sum, item) => sum + item.movie.runningTime,
+    0
+  );
+  const remainingMinutes = items.reduce(
+    (sum, item) => (item.watched ? sum : sum + item.movie.runningTime),
+    0
+  );
+  const percent =
+    totalMinutes === 0
+      ? 0
+      : Math.round(((totalMinutes - remainingMinutes) / totalMinutes) * 100);
+
+  return { totalMinutes, remainingMinutes, percent };
 }
