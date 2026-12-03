@@ -15,7 +15,7 @@ export default function StarRating({ score }: Props) {
       {STARS.map((star) => (
         <Text
           key={star}
-          style={[styles.star, star <= filled && styles.starFilled]}
+          style={star <= filled ? styles.starFilled : styles.star}
         >
           ★
         </Text>
